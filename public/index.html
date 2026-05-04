@@ -1,32 +1,75 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The web site of bayla</title>
-    <!-- The style.css file allows you to change the look of your web pages.
-         If you include the next line in all your web pages, they will all share the same look.
-         This makes it easier to make new pages for your site. -->
-    <link href="/style.css" rel="stylesheet" type="text/css" media="all">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>bayla's neocities site</title>
+    <meta name="description" content="Create more than you consume. ❤️" />
+    <link rel="icon" href="https://neocities.org/img/favicon.png" />
+
+    <style>
+      /* import BaylaHandwriting font */
+      @font-face {
+        font-family: "BaylaHandwriting";
+        src: url("./BaylaHandwriting-Regular.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+
+      /* apply BaylaHandwriting font */
+      body {
+        font-family: "BaylaHandwriting";
+      }
+
+      /* white on black */
+      body {
+        background-color: black;
+        color: white;
+      }
+
+      /* Neocities watermark */
+      #neocitiesWatermark {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        width: 150px;
+        opacity: 0.5;
+      }
+
+      #neocitiesWatermark:hover {
+        opacity: 1;
+      }
+
+      /* make links inherit color */
+      a {
+        color: inherit;
+      }
+
+      /* remove link underline */
+      a {
+        text-decoration: none;
+      }
+    </style>
   </head>
   <body>
-    <h1>Welcome to my Website!</h1>
+    <main style="display: flex; flex-direction: column; font-size: 2rem">
+      <div>Hi, I'm Bayla</div>
+      <div>I like to make things, here's some stuff I made:</div>
+      <a
+        href="https://vrchat.com/home/avatar/avtr_fb91b707-80f4-4558-ba27-4761766d381e"
+      >
+        - Dr Pepper Mama-Gen
+      </a>
+    </main>
 
-    <p>This is a paragraph! Here's how you make a link: <a href="https://neocities.org">Neocities</a>.</p>
-
-    <p>Here's how you can make <strong>bold</strong> and <em>italic</em> text.</p>
-
-    <p>Here's how you can add an image:</p>
-    <img src="/neocities.png" alt="Site hosted by Neocities">
-
-    <p>Here's how to make a list:</p>
-
-    <ul>
-      <li>First thing</li>
-      <li>Second thing</li>
-      <li>Third thing</li>
-    </ul>
-
-    <p>To learn more HTML/CSS, check out these <a href="https://neocities.org/tutorials">tutorials</a>!</p>
+    <!-- Neocities watermark -->
+    <a href="https://neocities.org" target="_blank">
+      <img
+        id="neocitiesWatermark"
+        src="https://neocities.org/img/neocitiesbadge.svg"
+        alt="Hosted by Neocities"
+      />
+    </a>
   </body>
 </html>
