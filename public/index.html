@@ -9,23 +9,34 @@
     <link rel="icon" href="https://neocities.org/img/favicon.png" />
 
     <style>
-      /* import BaylaHandwriting font */
-      @font-face {
-        font-family: "BaylaHandwriting";
-        src: url("./BaylaHandwriting.ttf") format("truetype");
-        font-weight: normal;
-        font-style: normal;
+      @import url("./Monocraft.css");
+
+      /* apply default font to body */
+      body {
+        font-family: "Monocraft";
       }
 
-      /* apply BaylaHandwriting font */
-      body {
-        font-family: "BaylaHandwriting";
+      :root {
+        --vrchat-blue: rgb(15, 35, 43);
+        --vrchat-blue-light: rgb(24, 59, 71);
+        --vrchat-blue-lighter: rgb(31, 74, 91);
+        --vrchat-blue-lightest: rgb(137, 224, 248);
       }
 
-      /* white on black */
+      /* vrchat default body colours */
       body {
-        background-color: black;
+        background: var(--vrchat-blue);
         color: white;
+      }
+
+      /* restyle links */
+      a {
+        color: var(--vrchat-blue-lightest);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
       }
 
       /* Neocities watermark */
@@ -40,27 +51,41 @@
       #neocitiesWatermark:hover {
         opacity: 1;
       }
-
-      /* make links inherit color */
-      a {
-        color: inherit;
-      }
-
-      /* remove link underline */
-      a {
-        text-decoration: none;
-      }
     </style>
   </head>
-  <body>
-    <main style="display: flex; flex-direction: column; font-size: 2rem">
-      <div>Hi, I'm Bayla</div>
-      <div>I like to make things, here's some stuff I made:</div>
-      <a
-        href="https://vrchat.com/home/avatar/avtr_fb91b707-80f4-4558-ba27-4761766d381e"
-      >
-        - Dr Pepper Mama-Gen
-      </a>
+  <body style="margin: 0">
+    <main
+      style="
+        display: flex;
+        flex-direction: column;
+        max-width: 420px;
+        text-align: justify;
+        margin: 0 auto;
+        background: var(--vrchat-blue-light);
+        padding: 1rem;
+        min-height: calc(100vh - 2rem); /* account for padding */
+      "
+    >
+      <p style="margin-top: 0">Howdy, I'm Bayla! ^w^</p>
+      <p>
+        I'm a VRChat content creator and software developer. I make worlds,
+        avatars, and tools for VRChat, and I also write code for fun and profit.
+      </p>
+
+      <h3 style="margin-bottom: 0">Commissions</h3>
+      <p>
+        I'm open for avatar and world commissions! If you're interested in
+        working with me, please reach out to me on VRChat or email me at
+        <a href="mailto:svalbayla@gmail.com">svalbayla@gmail.com</a>.
+      </p>
+
+      <h3 style="margin-bottom: 0">Thanks for visiting!</h3>
+      <p>
+        I hope you enjoy my content and find it useful. If you have any
+        questions or feedback, please don't hesitate to reach out to me.
+      </p>
+      <p><b>And remember:</b> Create more than you consume.</p>
+      <p>Peace! ❤️ xoxoxo</p>
     </main>
 
     <!-- Neocities watermark -->
@@ -72,4 +97,33 @@
       />
     </a>
   </body>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      emojis(document.body);
+    });
+
+    // replace emoticons with images
+    function emojis(element) {
+      const emoticonMap = {
+        "❤️": "skype-heart.png",
+      };
+
+      for (const [emoticon, image] of Object.entries(emoticonMap)) {
+        const img = document.createElement("img");
+        img.src = `./${image}`;
+        img.alt = emoticon;
+        img.style.width = "1em";
+        img.style.height = "1em";
+        img.style.verticalAlign = "middle";
+
+        // adjust position to better align with text
+        img.style.position = "relative";
+        img.style.top = "-0.05em";
+
+        element.innerHTML = element.innerHTML
+          .split(emoticon)
+          .join(img.outerHTML);
+      }
+    }
+  </script>
 </html>
