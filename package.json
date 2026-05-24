@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "deploy": "node --env-file=.env deploy.js"
+    "deploy": "node --env-file=.env deploy.js",
+    "generate-manifest": "node generate-manifest.js"
   },
   "dependencies": {
     "async-neocities": "^4.1.2"
