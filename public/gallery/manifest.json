@@ -1,5 +1,6 @@
 {
   "id": "gallery",
+  "type": "folder",
   "children": [
     {
       "id": "beauty",

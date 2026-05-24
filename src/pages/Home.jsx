@@ -1,28 +1,18 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import heartUrl from "/skype-heart.png?url";
+
+const heartStyle = {
+  width: "1em",
+  height: "1em",
+  verticalAlign: "middle",
+  position: "relative",
+  top: "-0.05em",
+};
 
 function Heart() {
-  return (
-    <img
-      src={heartUrl}
-      alt="❤️"
-      style={{
-        width: "1em",
-        height: "1em",
-        verticalAlign: "middle",
-        position: "relative",
-        top: "-0.05em",
-      }}
-    />
-  );
+  return <img src="/skype-heart.png" alt="❤️" style={heartStyle} />;
 }
 
 export default function Home() {
-  useEffect(() => {
-    document.body.classList.remove("gallery-page");
-  }, []);
-
   return (
     <main className="home-main">
       <p>Howdy, I'm Bayla! ^w^</p>

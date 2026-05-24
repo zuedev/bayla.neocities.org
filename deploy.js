@@ -18,5 +18,5 @@ if (verbose) {
 
 await client.deploy({
   directory: path.join(import.meta.dirname, "./dist"), // built SPA output
-  cleanup: true, // delete orphaned files
+  cleanup: true, // intentional: deletes remote files not present in dist/ to keep the site in sync
 });

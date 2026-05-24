@@ -1,70 +1,54 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-function collectFolders(node, basePath, out = []) {
-  for (const child of node.children ?? []) {
-    if (child.type !== "folder") continue;
-    const folderPath = `${basePath}${child.id}/`;
-    const files = (child.children ?? []).filter((c) => c.type === "file");
-    if (files.length > 0) {
-      out.push({ id: child.id, path: folderPath, files });
+// Discover gallery images at build time — no manifest file or runtime fetch needed.
+const imagePaths = Object.keys(
+  import.meta.glob("../../public/gallery/**/*.{png,jpg,jpeg,gif,webp}"),
+);
+
+function buildFolders() {
+  const map = new Map();
+  for (const relPath of imagePaths) {
+    // Derive the public-served URL from the glob path.
+    // relPath: "../../public/gallery/beauty/photo.png"
+    // url:     "/gallery/beauty/photo.png"
+    const url = relPath.replace("../../public", "");
+    const match = url.match(/^\/gallery\/([^/]+)\/(.+)$/);
+    if (!match) continue;
+    const [, folderName, fileName] = match;
+    if (!map.has(folderName)) {
+      map.set(folderName, { id: folderName, files: [] });
     }
-    collectFolders(child, folderPath, out);
+    const id = fileName.replace(/\.[^.]+$/, "");
+    map.get(folderName).files.push({ id, url });
   }
-  return out;
+  return [...map.values()].sort((a, b) => a.id.localeCompare(b.id));
 }
 
+const folders = buildFolders();
+
 export default function Gallery() {
-  const [folders, setFolders] = useState(null);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    document.body.classList.add("gallery-page");
-    return () => document.body.classList.remove("gallery-page");
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch(import.meta.env.BASE_URL + "gallery/manifest.json")
-      .then((r) => r.json())
-      .then((manifest) => {
-        if (cancelled) return;
-        setFolders(collectFolders(manifest, "/gallery/"));
-      })
-      .catch((err) => !cancelled && setError(err.message));
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   return (
-    <>
+    <div className="gallery-page">
       <Link to="/" className="gallery-back">
         ← back
       </Link>
-      {error && (
-        <p style={{ padding: "1rem" }}>Failed to load gallery: {error}</p>
-      )}
-      {folders?.map((folder) => (
-        <section key={folder.path}>
+      {folders.map((folder) => (
+        <section key={folder.id}>
           <h2>{folder.id}</h2>
           <div className="gallery-grid">
-            {folder.files.map((item) => {
-              const url = `${folder.path}${item.src}`;
-              return (
-                <a
-                  key={url}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img src={url} alt={item.id} loading="lazy" />
-                </a>
-              );
-            })}
+            {folder.files.map((item) => (
+              <a
+                key={item.url}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src={item.url} alt={item.id} loading="lazy" />
+              </a>
+            ))}
           </div>
         </section>
       ))}
-    </>
+    </div>
   );
 }

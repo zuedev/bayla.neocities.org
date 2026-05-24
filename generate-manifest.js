@@ -29,8 +29,6 @@ async function buildNode(absPath, id) {
 }
 
 const root = await buildNode(GALLERY_DIR, "gallery");
-// Root uses {id, children} shape (no "type") to match existing manifest.
-const manifest = { id: root.id, children: root.children };
 
-await writeFile(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
+await writeFile(MANIFEST_PATH, JSON.stringify(root, null, 2) + "\n");
 console.log(`Wrote ${MANIFEST_PATH}`);

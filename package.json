@@ -4,9 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run generate-manifest && vite build",
+    "build": "vite build",
     "preview": "vite preview",
-    "generate-manifest": "node generate-manifest.js",
     "deploy": "npm run build && node --env-file=.env deploy.js"
   },
   "dependencies": {
