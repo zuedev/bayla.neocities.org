@@ -9,8 +9,12 @@ if (!process.env.NEOCITIES_API_KEY) {
 
 const client = new NeocitiesAPIClient(process.env.NEOCITIES_API_KEY);
 
-console.log(await client.list()); // site files
-console.log(await client.info()); // site info
+const verbose =
+  process.argv.includes("--verbose") || process.argv.includes("-v");
+if (verbose) {
+  console.log(await client.list()); // site files
+  console.log(await client.info()); // site info
+}
 
 await client.deploy({
   directory: path.join(import.meta.dirname, "./dist"), // built SPA output
