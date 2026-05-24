@@ -13,6 +13,6 @@ console.log(await client.list()); // site files
 console.log(await client.info()); // site info
 
 await client.deploy({
-  directory: path.join(import.meta.dirname, "./public"), // local directory to deploy
+  directory: path.join(import.meta.dirname, "./dist"), // built SPA output
   cleanup: true, // delete orphaned files
 });

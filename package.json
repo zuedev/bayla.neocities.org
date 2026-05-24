@@ -1,9 +1,18 @@
 {
+  "name": "bayla.neocities.org",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "deploy": "node --env-file=.env deploy.js",
-    "generate-manifest": "node generate-manifest.js"
+    "dev": "vite",
+    "build": "npm run generate-manifest && vite build",
+    "preview": "vite preview",
+    "generate-manifest": "node generate-manifest.js",
+    "deploy": "npm run build && node --env-file=.env deploy.js"
   },
   "dependencies": {
     "async-neocities": "^4.1.2"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
   }
 }
