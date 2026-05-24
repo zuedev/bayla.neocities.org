@@ -25,7 +25,7 @@ export default function Gallery() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/gallery/manifest.json")
+    fetch(import.meta.env.BASE_URL + "gallery/manifest.json")
       .then((r) => r.json())
       .then((manifest) => {
         if (cancelled) return;
