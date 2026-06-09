@@ -34,6 +34,12 @@ export default function Home() {
         the <Link to="/gallery">gallery</Link>.
       </p>
 
+      <h3>Source</h3>
+      <p>
+        This site is open source! Browse the code over in the{" "}
+        <Link to="/source">source browser</Link>.
+      </p>
+
       <h3>Thanks for visiting!</h3>
       <p>
         I hope you enjoy my content and find it useful. If you have any

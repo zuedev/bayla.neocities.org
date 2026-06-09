@@ -382,3 +382,126 @@ a:hover {
     animation: none;
   }
 }
+
+/* Source Browser */
+.source-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--vrchat-blue);
+  color: white;
+  overflow: hidden;
+}
+
+.source-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--vrchat-blue-light);
+  border-bottom: 1px solid var(--vrchat-blue-lighter);
+  flex-shrink: 0;
+}
+
+.source-back {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.source-title {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.source-filepath {
+  font-size: 0.85em;
+  color: var(--vrchat-blue-lightest);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.source-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.source-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--vrchat-blue-lighter);
+  background: var(--vrchat-blue-light);
+  padding: 0.4rem 0;
+}
+
+.source-tree-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1rem;
+}
+
+.source-sidebar > .source-tree-list {
+  padding-left: 0.25rem;
+}
+
+.source-tree-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.2rem 0.5rem;
+  background: none;
+  border: none;
+  color: white;
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 3px;
+}
+
+.source-tree-btn:hover {
+  background: var(--vrchat-blue-lighter);
+}
+
+.source-tree-arrow {
+  display: inline-block;
+  width: 1em;
+  margin-right: 0.2em;
+}
+
+.source-tree-file-btn.is-active {
+  background: var(--vrchat-blue-lightest);
+  color: var(--vrchat-blue);
+}
+
+.source-main {
+  flex: 1;
+  overflow: auto;
+}
+
+.source-code {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Monocraft", monospace;
+  font-size: 0.8em;
+  tab-size: 2;
+  line-height: 1.6;
+  border-radius: 0;
+  background: #1e2530;
+}
+
+.source-code code {
+  font-family: inherit;
+}
+
+.source-status {
+  padding: 1rem;
+  margin: 0;
+  opacity: 0.6;
+  font-size: 0.85em;
+}
