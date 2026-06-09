@@ -420,6 +420,30 @@ a:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
   min-width: 0;
+  flex: 1;
+}
+
+.source-wrap-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 0.2rem 0.6rem;
+  background: none;
+  border: 1px solid var(--vrchat-blue-lighter);
+  border-radius: 4px;
+  color: white;
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.source-wrap-btn.is-active {
+  opacity: 1;
+  background: var(--vrchat-blue-lighter);
+}
+
+.source-wrap-btn:hover {
+  opacity: 1;
 }
 
 .source-body {
@@ -493,10 +517,17 @@ a:hover {
   line-height: 1.6;
   border-radius: 0;
   background: #1e2530;
+  padding: 1.25rem 1.5rem;
 }
 
 .source-code code {
   font-family: inherit;
+  white-space: pre;
+}
+
+.source-code.is-wrapped code {
+  white-space: pre-wrap;
+  word-break: break-all;
 }
 
 .source-status {

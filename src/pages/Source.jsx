@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import hljs from "highlight.js/lib/core";
 import hljsJavaScript from "highlight.js/lib/languages/javascript";
 import hljsXml from "highlight.js/lib/languages/xml";
@@ -110,9 +110,10 @@ function FileTree({ tree, prefix, selected, onSelect, expanded, onToggle }) {
 
 export default function Source() {
   const [entries, setEntries] = useState(null);
-  const [selected, setSelected] = useState(null);
   const [error, setError] = useState(null);
   const [expanded, setExpanded] = useState(() => new Set());
+  const [wrap, setWrap] = useState(true);
+  const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
     fetch("/source-manifest.json")
@@ -122,7 +123,6 @@ export default function Source() {
       })
       .then((data) => {
         setEntries(data);
-        if (data.length > 0) setSelected(data[0]);
       })
       .catch(() =>
         setError(
@@ -133,11 +133,31 @@ export default function Source() {
 
   const tree = useMemo(() => (entries ? buildTree(entries) : null), [entries]);
 
-  // Auto-expand top-level directories when the tree is first built.
+  const selected = useMemo(() => {
+    if (!entries) return null;
+    const filePath = searchParams.get("file");
+    if (filePath) return entries.find((e) => e.path === filePath) ?? null;
+    return entries[0] ?? null;
+  }, [entries, searchParams]);
+
+  // Auto-expand top-level dirs and parent dirs of the selected file when tree loads.
   useEffect(() => {
     if (!tree) return;
-    setExpanded(new Set(Object.keys(tree.dirs)));
-  }, [tree]);
+    const toExpand = new Set(Object.keys(tree.dirs));
+    const filePath = searchParams.get("file");
+    if (filePath) {
+      const parts = filePath.split("/");
+      for (let i = 1; i < parts.length; i++) {
+        toExpand.add(parts.slice(0, i).join("/"));
+      }
+    }
+    setExpanded(toExpand);
+  }, [tree]); // intentionally only on tree change
+
+  const selectFile = useCallback(
+    (entry) => setSearchParams({ file: entry.path }),
+    [setSearchParams],
+  );
 
   const toggleExpanded = useCallback((path) => {
     setExpanded((prev) => {
@@ -156,6 +176,13 @@ export default function Source() {
         </Link>
         <span className="source-title">Source</span>
         {selected && <span className="source-filepath">{selected.path}</span>}
+        <button
+          className={`source-wrap-btn${wrap ? " is-active" : ""}`}
+          onClick={() => setWrap((w) => !w)}
+          title="Toggle line wrap"
+        >
+          wrap
+        </button>
       </div>
       <div className="source-body">
         <aside className="source-sidebar">
@@ -164,7 +191,7 @@ export default function Source() {
               tree={tree}
               prefix=""
               selected={selected}
-              onSelect={setSelected}
+              onSelect={selectFile}
               expanded={expanded}
               onToggle={toggleExpanded}
             />
@@ -176,7 +203,7 @@ export default function Source() {
         </aside>
         <main className="source-main">
           {selected ? (
-            <pre className="source-code hljs">
+            <pre className={`source-code hljs${wrap ? " is-wrapped" : ""}`}>
               <code
                 dangerouslySetInnerHTML={{
                   __html: highlightCode(selected.content, selected.path),
