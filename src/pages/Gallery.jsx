@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 // Discover gallery images at build time — no manifest file or runtime fetch needed.
@@ -45,20 +45,39 @@ function buildFolders() {
 
 const folders = buildFolders();
 
-// Flat, ordered list used for lightbox navigation across every folder.
-const allImages = [];
-for (const folder of folders) {
-  for (const file of folder.files) {
-    file.index = allImages.length;
-    file.folder = folder.title;
-    allImages.push(file);
-  }
-}
+// Total image count, used for the "All" filter badge.
+const totalImageCount = folders.reduce((sum, f) => sum + f.files.length, 0);
 
 export default function Gallery() {
+  const [filter, setFilter] = useState("all");
   const [activeIndex, setActiveIndex] = useState(-1);
-  const isOpen = activeIndex >= 0;
-  const active = isOpen ? allImages[activeIndex] : null;
+
+  // Folders shown for the active filter ("all" shows everything).
+  const visibleFolders = useMemo(
+    () => (filter === "all" ? folders : folders.filter((f) => f.id === filter)),
+    [filter],
+  );
+
+  // Flat, ordered list of the currently visible images for lightbox navigation.
+  const visibleImages = useMemo(() => {
+    const list = [];
+    for (const folder of visibleFolders) {
+      for (const file of folder.files) {
+        list.push({ ...file, index: list.length, folder: folder.title });
+      }
+    }
+    return list;
+  }, [visibleFolders]);
+
+  // Lets a thumbnail find its position within visibleImages.
+  const indexByUrl = useMemo(() => {
+    const map = new Map();
+    for (const image of visibleImages) map.set(image.url, image.index);
+    return map;
+  }, [visibleImages]);
+
+  const isOpen = activeIndex >= 0 && activeIndex < visibleImages.length;
+  const active = isOpen ? visibleImages[activeIndex] : null;
 
   const closeRef = useRef(null);
   const restoreFocusRef = useRef(null);
@@ -69,12 +88,15 @@ export default function Gallery() {
   }, []);
   const close = useCallback(() => setActiveIndex(-1), []);
   const next = useCallback(
-    () => setActiveIndex((i) => (i + 1) % allImages.length),
-    [],
+    () => setActiveIndex((i) => (i + 1) % visibleImages.length),
+    [visibleImages.length],
   );
   const prev = useCallback(
-    () => setActiveIndex((i) => (i - 1 + allImages.length) % allImages.length),
-    [],
+    () =>
+      setActiveIndex(
+        (i) => (i - 1 + visibleImages.length) % visibleImages.length,
+      ),
+    [visibleImages.length],
   );
 
   // Keyboard controls + scroll lock while the lightbox is open.
@@ -109,13 +131,15 @@ export default function Gallery() {
     if (!isOpen) return;
     for (const offset of [1, -1]) {
       const neighbour =
-        allImages[(activeIndex + offset + allImages.length) % allImages.length];
+        visibleImages[
+          (activeIndex + offset + visibleImages.length) % visibleImages.length
+        ];
       if (neighbour) {
         const img = new Image();
         img.src = neighbour.url;
       }
     }
-  }, [isOpen, activeIndex]);
+  }, [isOpen, activeIndex, visibleImages]);
 
   return (
     <div className="gallery-page">
@@ -123,17 +147,34 @@ export default function Gallery() {
         <Link to="/" className="gallery-back">
           ← back
         </Link>
-        <nav className="gallery-nav" aria-label="Gallery sections">
+        <nav className="gallery-nav" aria-label="Gallery filters">
+          <button
+            type="button"
+            className={`gallery-filter${filter === "all" ? " is-active" : ""}`}
+            aria-pressed={filter === "all"}
+            onClick={() => setFilter("all")}
+          >
+            All
+            <span className="gallery-count">{totalImageCount}</span>
+          </button>
           {folders.map((folder) => (
-            <a key={folder.id} href={`#${folder.id}`}>
+            <button
+              key={folder.id}
+              type="button"
+              className={`gallery-filter${
+                filter === folder.id ? " is-active" : ""
+              }`}
+              aria-pressed={filter === folder.id}
+              onClick={() => setFilter(folder.id)}
+            >
               {folder.title}
               <span className="gallery-count">{folder.files.length}</span>
-            </a>
+            </button>
           ))}
         </nav>
       </header>
 
-      {folders.map((folder) => (
+      {visibleFolders.map((folder) => (
         <section key={folder.id} id={folder.id} className="gallery-section">
           <h2>
             {folder.title}
@@ -145,7 +186,7 @@ export default function Gallery() {
                 key={item.url}
                 type="button"
                 className="gallery-thumb"
-                onClick={() => open(item.index)}
+                onClick={() => open(indexByUrl.get(item.url))}
                 aria-label={`View ${item.title}`}
               >
                 <img
@@ -179,7 +220,7 @@ export default function Gallery() {
             ×
           </button>
 
-          {allImages.length > 1 && (
+          {visibleImages.length > 1 && (
             <button
               type="button"
               className="lightbox-nav lightbox-prev"
@@ -201,7 +242,7 @@ export default function Gallery() {
             <figcaption className="lightbox-caption">
               <span className="lightbox-title">{active.title}</span>
               <span className="lightbox-meta">
-                {active.folder} · {activeIndex + 1} / {allImages.length}
+                {active.folder} · {activeIndex + 1} / {visibleImages.length}
                 <a
                   className="lightbox-open"
                   href={active.url}
@@ -214,7 +255,7 @@ export default function Gallery() {
             </figcaption>
           </figure>
 
-          {allImages.length > 1 && (
+          {visibleImages.length > 1 && (
             <button
               type="button"
               className="lightbox-nav lightbox-next"

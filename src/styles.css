@@ -88,7 +88,7 @@ a:hover {
   overflow-x: auto;
 }
 
-.gallery-nav a {
+.gallery-filter {
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.6rem;
@@ -96,11 +96,25 @@ a:hover {
   border-radius: 999px;
   text-transform: capitalize;
   white-space: nowrap;
+  cursor: pointer;
+  font: inherit;
+  color: var(--vrchat-blue-lightest);
+  background: transparent;
 }
 
-.gallery-nav a:hover {
+.gallery-filter:hover {
   background: var(--vrchat-blue-light);
-  text-decoration: none;
+}
+
+.gallery-filter.is-active {
+  color: var(--vrchat-blue);
+  background: var(--vrchat-blue-lightest);
+  border-color: var(--vrchat-blue-lightest);
+}
+
+.gallery-filter.is-active .gallery-count {
+  color: var(--vrchat-blue-lightest);
+  background: var(--vrchat-blue);
 }
 
 .gallery-count {
