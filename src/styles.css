@@ -262,6 +262,21 @@ a:hover {
   text-transform: capitalize;
 }
 
+.lightbox-world {
+  display: inline-flex;
+  align-items: center;
+  max-width: min(90vw, 32rem);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--vrchat-blue);
+  background: var(--vrchat-blue-lightest);
+  border-radius: 999px;
+}
+
+.lightbox-world a {
+  color: inherit;
+}
+
 .lightbox-meta {
   display: inline-flex;
   align-items: center;

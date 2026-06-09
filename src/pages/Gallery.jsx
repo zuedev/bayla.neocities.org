@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+// World names extracted from each photo's VRCX metadata at build time.
+import worldsByUrl from "virtual:gallery-worlds";
 
 // Discover gallery images at build time — no manifest file or runtime fetch needed.
 const imagePaths = Object.keys(
@@ -33,7 +35,14 @@ function buildFolders() {
       });
     }
     const id = fileName.replace(/\.[^.]+$/, "");
-    map.get(folderName).files.push({ id, title: humanize(id), url });
+    const worldInfo = worldsByUrl[url] ?? null;
+    map.get(folderName).files.push({
+      id,
+      title: humanize(id),
+      url,
+      world: worldInfo?.name ?? null,
+      worldId: worldInfo?.id ?? null,
+    });
   }
 
   const result = [...map.values()].sort((a, b) => a.id.localeCompare(b.id));
@@ -187,7 +196,12 @@ export default function Gallery() {
                 type="button"
                 className="gallery-thumb"
                 onClick={() => open(indexByUrl.get(item.url))}
-                aria-label={`View ${item.title}`}
+                aria-label={
+                  item.world
+                    ? `View ${item.title} — ${item.world}`
+                    : `View ${item.title}`
+                }
+                title={item.world || undefined}
               >
                 <img
                   src={item.url}
@@ -241,6 +255,21 @@ export default function Gallery() {
             <img src={active.url} alt={active.title} />
             <figcaption className="lightbox-caption">
               <span className="lightbox-title">{active.title}</span>
+              {active.world && (
+                <span className="lightbox-world" title="VRChat world">
+                  {active.worldId ? (
+                    <a
+                      href={`https://vrchat.com/home/world/${active.worldId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {active.world}
+                    </a>
+                  ) : (
+                    active.world
+                  )}
+                </span>
+              )}
               <span className="lightbox-meta">
                 {active.folder} · {activeIndex + 1} / {visibleImages.length}
                 <a
