@@ -35,22 +35,101 @@ a:hover {
 
 /* Home */
 .home-main {
-  display: flex;
-  flex-direction: column;
-  max-width: 420px;
-  text-align: justify;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+  max-width: 960px;
   margin: 0 auto;
+  padding: 1.5rem 1rem 4.5rem;
+  line-height: 1.65;
+}
+
+.home-hero {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 1.5rem 0.5rem 0.5rem;
+}
+
+.home-hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.25rem, 4vw + 0.5rem, 1.75rem);
+  color: var(--vrchat-blue-lightest);
+  text-shadow: 0 0 18px rgba(137, 224, 248, 0.35);
+}
+
+.home-hero p {
+  margin: 0 auto;
+  max-width: 36rem;
+  opacity: 0.9;
+}
+
+.home-section {
+  padding: 1rem 1.25rem 1.25rem;
   background: var(--vrchat-blue-light);
-  padding: 1rem;
-  min-height: calc(100vh - 2rem);
+  border: 1px solid var(--vrchat-blue-lighter);
+  border-radius: 8px;
+  transition: border-color 200ms ease;
 }
 
-.home-main > p:first-child {
-  margin-top: 0;
+.home-section:hover {
+  border-color: var(--vrchat-blue-lightest);
 }
 
-.home-main h3 {
-  margin-bottom: 0;
+/* Closing section spans the full row */
+.home-section:last-child {
+  grid-column: 1 / -1;
+}
+
+.home-section h3 {
+  margin: 0;
+  padding-bottom: 0.5rem;
+  color: var(--vrchat-blue-lightest);
+  border-bottom: 1px solid var(--vrchat-blue-lighter);
+}
+
+.home-section p {
+  margin: 0.75rem 0 0;
+}
+
+.home-section a {
+  overflow-wrap: anywhere;
+}
+
+.home-cta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.35rem 0.9rem;
+  font-weight: bold;
+  border: 1px solid var(--vrchat-blue-lightest);
+  border-radius: 999px;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.home-cta:hover {
+  background: var(--vrchat-blue-lightest);
+  color: var(--vrchat-blue);
+  text-decoration: none;
+}
+
+.home-signoff {
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .home-main {
+    gap: 0.75rem;
+    padding: 1rem 0.75rem 4.5rem;
+  }
+
+  .home-hero {
+    padding: 1rem 0.25rem 0.25rem;
+  }
+
+  .home-section {
+    padding: 0.875rem 1rem 1rem;
+  }
 }
 
 /* Gallery */
