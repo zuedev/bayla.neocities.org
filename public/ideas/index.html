@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Site Ideas — bayla.neocities.org</title>
+    <style>
+      :root {
+        --vrchat-blue: rgb(15, 35, 43);
+        --vrchat-blue-light: rgb(24, 59, 71);
+        --vrchat-blue-lighter: rgb(31, 74, 91);
+        --vrchat-blue-lightest: rgb(137, 224, 248);
+      }
+      body {
+        font-family: monospace;
+        margin: 0 auto;
+        max-width: 720px;
+        padding: 2rem 1rem 4rem;
+        background: var(--vrchat-blue);
+        color: white;
+        line-height: 1.65;
+      }
+      h1 {
+        color: var(--vrchat-blue-lightest);
+        font-size: 1.5rem;
+      }
+      h2 {
+        color: var(--vrchat-blue-lightest);
+        font-size: 1.1rem;
+        margin-top: 2rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--vrchat-blue-lighter);
+      }
+      li {
+        margin: 0.75rem 0;
+      }
+      b {
+        color: var(--vrchat-blue-lightest);
+      }
+      .pick {
+        margin-top: 2rem;
+        padding: 1rem 1.25rem;
+        background: var(--vrchat-blue-light);
+        border: 1px solid var(--vrchat-blue-lighter);
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ideas for bayla.neocities.org</h1>
+    <p>
+      Suggestions for future additions, roughly ordered by how naturally they
+      extend what the site already has.
+    </p>
+
+    <h2>Content pages</h2>
+    <ol>
+      <li>
+        <b>Worlds &amp; avatars showcase</b> — the site never shows off the
+        VRChat content I make. A portfolio page with screenshots, descriptions,
+        and direct VRChat links (the gallery's world-metadata plugin proves the
+        pattern). Doubles as a commission portfolio.
+      </li>
+      <li>
+        <b>Drawings wall</b> — the home page invites people to draw on the
+        avatar; a page displaying submitted drawings (with credits) closes the
+        loop and encourages more submissions.
+      </li>
+      <li>
+        <b>Commissions page</b> — expand the home blurb into a dedicated page:
+        examples, what is and isn't accepted, pricing or "ask", and current slot
+        availability.
+      </li>
+      <li>
+        <b>Blog / devlog</b> — markdown posts rendered at build time, with an
+        RSS feed. Very in keeping with the Neocities "create more than you
+        consume" spirit.
+      </li>
+    </ol>
+
+    <h2>Neocities culture</h2>
+    <ol start="5">
+      <li>
+        <b>Links / buttons page</b> — 88x31 buttons for friends' sites and
+        webrings, plus a site button others can embed.
+      </li>
+      <li>
+        <b>Guestbook</b> — classic. On a static host, back it with a form
+        service or "sign via email" entries committed to the repo (fits the
+        build-time pipeline).
+      </li>
+      <li><b>/now page</b> — short "what I'm currently working on" status.</li>
+    </ol>
+
+    <h2>Infrastructure / polish</h2>
+    <ol start="8">
+      <li>
+        <b>Custom 404</b> — a catch-all route plus a
+        <code>not_found.html</code> (Neocities supports custom 404 pages).
+      </li>
+      <li>
+        <b>Open Graph / social meta tags</b> — so links pasted in Discord (where
+        VRChat folks live) show a rich preview instead of a bare URL.
+      </li>
+      <li>
+        <b>Build-time thumbnails</b> — the gallery grid currently downloads
+        full-size originals for 140–200px thumbs; generating webp thumbnails in
+        a Vite plugin would massively cut load time and bandwidth.
+      </li>
+      <li><b>RSS for the gallery</b> — let people subscribe to new photos.</li>
+    </ol>
+
+    <p class="pick">
+      <b>Top picks:</b> #1 (showcase) and #9 (social meta) give the most value
+      for visitors; #10 (thumbnails) is the biggest real-world performance win.
+    </p>
+  </body>
+</html>
