@@ -28,6 +28,17 @@ export default function Home() {
         <a href="mailto:svalbayla@gmail.com">svalbayla@gmail.com</a>.
       </p>
 
+      <h3>Write On My Avatar</h3>
+      <p>
+        If you'd like to draw on my avatar, please send me a 1:1 aspect ratio
+        drawing at{" "}
+        <a href="mailto:svalbayla+avidraw@gmail.com">
+          svalbayla+avidraw@gmail.com
+        </a>
+        . I’ll place it on my novabeast avatar’s body, and you can optionally
+        tell me where you'd like it to go.
+      </p>
+
       <h3>Gallery</h3>
       <p>
         Have a peek at some of my favourite snapshots and pretty things over in
