@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 // World names extracted from each photo's VRCX metadata at build time.
 import worldsByUrl from "virtual:gallery-worlds";
+// Thumbnail URLs generated at build time (400px WebP) for the grid.
+import thumbsByUrl from "virtual:gallery-thumbs";
 
 // Discover gallery images at build time - no manifest file or runtime fetch needed.
 const imagePaths = Object.keys(
@@ -40,6 +42,7 @@ function buildFolders() {
       id,
       title: humanize(id),
       url,
+      thumbUrl: thumbsByUrl[url] ?? url,
       world: worldInfo?.name ?? null,
       worldId: worldInfo?.id ?? null,
     });
@@ -229,7 +232,7 @@ export default function Gallery() {
                 title={item.world || undefined}
               >
                 <img
-                  src={item.url}
+                  src={item.thumbUrl}
                   alt={item.title}
                   loading="lazy"
                   decoding="async"

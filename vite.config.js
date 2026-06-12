@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { galleryWorlds } from "./vite-plugin-gallery-worlds.js";
 import { sourceBrowser } from "./vite-plugin-source-browser.js";
+import { galleryThumbs } from "./vite-plugin-gallery-thumbs.js";
 
 // Static hosts like Neocities resolve "/dir/" to "/dir/index.html", but Vite's
 // dev server hands those requests to the SPA fallback instead. This dev-only
@@ -95,6 +96,7 @@ export default defineConfig({
   plugins: [
     react(),
     galleryWorlds(),
+    galleryThumbs(),
     sourceBrowser(),
     publicDirectoryIndex(),
     customNotFound(),
