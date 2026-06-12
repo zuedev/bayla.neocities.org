@@ -209,6 +209,14 @@ export default function Gallery() {
             </button>
           ))}
         </nav>
+        <a
+          className="gallery-rss"
+          href="/gallery.rss"
+          title="Subscribe via RSS"
+          aria-label="RSS feed"
+        >
+          RSS
+        </a>
       </header>
 
       {visibleFolders.map((folder) => (

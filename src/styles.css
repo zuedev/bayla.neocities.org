@@ -340,6 +340,26 @@ a:hover {
   white-space: nowrap;
 }
 
+.gallery-rss {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--vrchat-blue-lighter);
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0.6;
+  transition:
+    opacity 150ms ease,
+    border-color 150ms ease;
+}
+
+.gallery-rss:hover {
+  opacity: 1;
+  border-color: var(--vrchat-blue-lightest);
+  text-decoration: none;
+}
+
 .gallery-nav {
   display: flex;
   flex-wrap: wrap;

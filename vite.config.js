@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import { galleryWorlds } from "./vite-plugin-gallery-worlds.js";
 import { sourceBrowser } from "./vite-plugin-source-browser.js";
 import { galleryThumbs } from "./vite-plugin-gallery-thumbs.js";
+import { galleryRss } from "./vite-plugin-gallery-rss.js";
 
 // Static hosts like Neocities resolve "/dir/" to "/dir/index.html", but Vite's
 // dev server hands those requests to the SPA fallback instead. This dev-only
@@ -97,6 +98,7 @@ export default defineConfig({
     react(),
     galleryWorlds(),
     galleryThumbs(),
+    galleryRss({ siteUrl: "https://bayla.neocities.org" }),
     sourceBrowser(),
     publicDirectoryIndex(),
     customNotFound(),
