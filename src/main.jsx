@@ -7,6 +7,7 @@ import Home from "./pages/Home.jsx";
 import Gallery from "./pages/Gallery.jsx";
 import Source from "./pages/Source.jsx";
 import Commissions from "./pages/Commissions.jsx";
+import NotFound from "./pages/NotFound.jsx";
 
 ReactDOM.createRoot(document.getElementById("app")).render(
   <React.StrictMode>
@@ -17,6 +18,7 @@ ReactDOM.createRoot(document.getElementById("app")).render(
           <Route path="gallery" element={<Gallery />} />
           <Route path="source" element={<Source />} />
           <Route path="commissions" element={<Commissions />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </HashRouter>

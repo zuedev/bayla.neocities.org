@@ -34,6 +34,55 @@ a:hover {
   opacity: 1;
 }
 
+/* 404 */
+.notfound-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--nav-height));
+  padding: 2rem 1rem;
+  text-align: center;
+  line-height: 1.65;
+}
+
+.notfound-code {
+  font-size: clamp(4rem, 20vw, 8rem);
+  font-weight: bold;
+  color: var(--vrchat-blue-lightest);
+  text-shadow: 0 0 40px rgba(137, 224, 248, 0.35);
+  line-height: 1;
+  margin: 0 0 0.25em;
+}
+
+.notfound-main h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  color: var(--vrchat-blue-lightest);
+}
+
+.notfound-main p:not(.notfound-code) {
+  margin: 0 0 1.5rem;
+  opacity: 0.75;
+}
+
+.notfound-cta {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  font-weight: bold;
+  border: 1px solid var(--vrchat-blue-lightest);
+  border-radius: 999px;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.notfound-cta:hover {
+  background: var(--vrchat-blue-lightest);
+  color: var(--vrchat-blue);
+  text-decoration: none;
+}
+
 /* Topnav */
 .topnav {
   position: sticky;

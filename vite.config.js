@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
@@ -51,8 +51,54 @@ function publicDirectoryIndex() {
   };
 }
 
+function customNotFound() {
+  return {
+    name: "custom-not-found",
+    apply: "serve",
+    configureServer(server) {
+      // Pre-middleware: runs before Vite's SPA fallback.
+      // Only intercept browser navigations (Accept: text/html);
+      // Vite's own module fetches use Accept: */* and must not be touched.
+      server.middlewares.use((req, res, next) => {
+        if (req.method !== "GET" && req.method !== "HEAD") return next();
+        const accept = req.headers["accept"] ?? "";
+        if (!accept.includes("text/html")) return next();
+
+        const pathname = decodeURIComponent((req.url ?? "").split("?")[0]);
+
+        // Always serve the React app at the root.
+        if (pathname === "/" || pathname === "/index.html") return next();
+
+        // Let through paths that resolve to a real file in public/.
+        const publicDir = server.config.publicDir;
+        const filePath = join(publicDir, pathname).replaceAll("\\", "/");
+        if (filePath.startsWith(`${publicDir}/`) && existsSync(filePath)) {
+          return next();
+        }
+
+        // Genuine 404 — serve not_found.html.
+        const notFoundFile = join(publicDir, "not_found.html").replaceAll(
+          "\\",
+          "/",
+        );
+        if (!existsSync(notFoundFile)) return next();
+        const html = readFileSync(notFoundFile, "utf-8");
+        res.statusCode = 404;
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(html);
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), galleryWorlds(), sourceBrowser(), publicDirectoryIndex()],
+  plugins: [
+    react(),
+    galleryWorlds(),
+    sourceBrowser(),
+    publicDirectoryIndex(),
+    customNotFound(),
+  ],
   build: {
     outDir: "dist",
     emptyOutDir: true,

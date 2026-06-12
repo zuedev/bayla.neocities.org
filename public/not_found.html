@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — bayla's neocities site</title>
+    <link rel="icon" href="https://neocities.org/img/favicon.png" />
+    <link rel="stylesheet" href="/Monocraft.css" />
+    <style>
+      :root {
+        --vrchat-blue: rgb(15, 35, 43);
+        --vrchat-blue-light: rgb(24, 59, 71);
+        --vrchat-blue-lighter: rgb(31, 74, 91);
+        --vrchat-blue-lightest: rgb(137, 224, 248);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Monocraft", monospace;
+        background: var(--vrchat-blue);
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        text-align: center;
+        line-height: 1.65;
+      }
+      .code {
+        font-size: clamp(4rem, 20vw, 8rem);
+        font-weight: bold;
+        color: var(--vrchat-blue-lightest);
+        text-shadow: 0 0 40px rgba(137, 224, 248, 0.35);
+        line-height: 1;
+        margin: 0 0 0.25em;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: clamp(1rem, 3vw, 1.4rem);
+        color: var(--vrchat-blue-lightest);
+      }
+      p {
+        margin: 0 0 1.5rem;
+        opacity: 0.75;
+      }
+      a {
+        display: inline-block;
+        padding: 0.35rem 1rem;
+        color: var(--vrchat-blue-lightest);
+        border: 1px solid var(--vrchat-blue-lightest);
+        border-radius: 999px;
+        text-decoration: none;
+        transition:
+          background 150ms ease,
+          color 150ms ease;
+      }
+      a:hover {
+        background: var(--vrchat-blue-lightest);
+        color: var(--vrchat-blue);
+      }
+    </style>
+  </head>
+  <body>
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p>That page doesn't exist — or maybe it moved.</p>
+    <a href="/">← Back to home</a>
+  </body>
+</html>
