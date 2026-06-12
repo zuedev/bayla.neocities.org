@@ -171,9 +171,6 @@ export default function Source() {
   return (
     <div className="source-page">
       <div className="source-header">
-        <Link to="/" className="source-back">
-          ← Back
-        </Link>
         <span className="source-title">Source</span>
         {selected && <span className="source-filepath">{selected.path}</span>}
         <button

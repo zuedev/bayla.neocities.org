@@ -98,10 +98,6 @@ export default function Commissions() {
           Email me ↗
         </a>
       </section>
-
-      <p className="commissions-back">
-        <Link to="/">← back to home</Link>
-      </p>
     </main>
   );
 }

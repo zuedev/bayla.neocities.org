@@ -181,9 +181,6 @@ export default function Gallery() {
   return (
     <div className="gallery-page">
       <header className="gallery-header">
-        <Link to="/" className="gallery-back">
-          ← back
-        </Link>
         <nav className="gallery-nav" aria-label="Gallery filters">
           <button
             type="button"
