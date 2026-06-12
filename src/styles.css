@@ -323,6 +323,7 @@ a:hover {
 .lightbox-content img {
   max-width: 100%;
   max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
   object-fit: contain;
   border-radius: 4px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
@@ -439,15 +440,26 @@ a:hover {
     height: 140px;
   }
 
-  .gallery-caption {
-    opacity: 1;
-    transform: none;
+  /* Single scrollable row keeps the sticky header compact. */
+  .gallery-nav {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
   }
 
   .lightbox-nav {
     width: 2.5rem;
     height: 2.5rem;
     font-size: 1.5rem;
+  }
+}
+
+/* Touch devices have no hover, so captions stay visible. */
+@media (hover: none) {
+  .gallery-caption {
+    opacity: 1;
+    transform: none;
   }
 }
 

@@ -91,6 +91,12 @@ export default function Gallery() {
   const closeRef = useRef(null);
   const restoreFocusRef = useRef(null);
 
+  // Switching filters resets scroll so you never land in empty space.
+  const applyFilter = useCallback((id) => {
+    setFilter(id);
+    window.scrollTo({ top: 0 });
+  }, []);
+
   const open = useCallback((index) => {
     restoreFocusRef.current = document.activeElement;
     setActiveIndex(index);
@@ -135,6 +141,28 @@ export default function Gallery() {
     }
   }, [isOpen]);
 
+  // Swipe left/right to navigate the lightbox on touch devices.
+  const touchStartRef = useRef(null);
+  const onTouchStart = useCallback((e) => {
+    const t = e.touches[0];
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  }, []);
+  const onTouchEnd = useCallback(
+    (e) => {
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      if (!start) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - start.x;
+      const dy = t.clientY - start.y;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) next();
+        else prev();
+      }
+    },
+    [next, prev],
+  );
+
   // Preload the neighbouring images so prev/next feels instant.
   useEffect(() => {
     if (!isOpen) return;
@@ -161,7 +189,7 @@ export default function Gallery() {
             type="button"
             className={`gallery-filter${filter === "all" ? " is-active" : ""}`}
             aria-pressed={filter === "all"}
-            onClick={() => setFilter("all")}
+            onClick={() => applyFilter("all")}
           >
             All
             <span className="gallery-count">{totalImageCount}</span>
@@ -174,7 +202,7 @@ export default function Gallery() {
                 filter === folder.id ? " is-active" : ""
               }`}
               aria-pressed={filter === folder.id}
-              onClick={() => setFilter(folder.id)}
+              onClick={() => applyFilter(folder.id)}
             >
               {folder.title}
               <span className="gallery-count">{folder.files.length}</span>
@@ -223,6 +251,8 @@ export default function Gallery() {
           aria-modal="true"
           aria-label={active.title}
           onClick={close}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
           <button
             ref={closeRef}
