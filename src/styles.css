@@ -34,6 +34,52 @@ a:hover {
   opacity: 1;
 }
 
+/* Animations */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thumb-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    text-shadow: 0 0 40px rgba(137, 224, 248, 0.35);
+  }
+  50% {
+    text-shadow:
+      0 0 70px rgba(137, 224, 248, 0.65),
+      0 0 20px rgba(137, 224, 248, 0.4);
+  }
+}
+
+/* Play a short fade-up on every route change (component mount).
+   .gallery-page is intentionally excluded: transform-based fill-mode creates
+   a containing block that breaks position:fixed on the lightbox. The gallery
+   already has entrance animation via the thumbnail stagger. */
+.home-main,
+.commissions-main,
+.source-page,
+.notfound-main {
+  animation: page-enter 300ms ease-out both;
+}
+
 /* 404 */
 .notfound-main {
   display: flex;
@@ -53,6 +99,7 @@ a:hover {
   text-shadow: 0 0 40px rgba(137, 224, 248, 0.35);
   line-height: 1;
   margin: 0 0 0.25em;
+  animation: glow-pulse 3s ease-in-out infinite;
 }
 
 .notfound-main h1 {
@@ -211,6 +258,14 @@ a:hover {
   .topnav-toggle span {
     transition: none;
   }
+
+  .home-main,
+  .commissions-main,
+  .source-page,
+  .notfound-main,
+  .notfound-code {
+    animation: none;
+  }
 }
 
 /* Home */
@@ -248,11 +303,14 @@ a:hover {
   background: var(--vrchat-blue-light);
   border: 1px solid var(--vrchat-blue-lighter);
   border-radius: 8px;
-  transition: border-color 200ms ease;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
 }
 
 .home-section:hover {
   border-color: var(--vrchat-blue-lightest);
+  transform: translateY(-2px);
 }
 
 /* Closing section spans the full row */
@@ -438,6 +496,42 @@ a:hover {
   background: #111;
   font-family: inherit;
   color: inherit;
+  animation: thumb-enter 350ms ease-out both;
+}
+
+/* Staggered entrance for the first 12 thumbnails per grid. */
+.gallery-grid .gallery-thumb:nth-child(2) {
+  animation-delay: 40ms;
+}
+.gallery-grid .gallery-thumb:nth-child(3) {
+  animation-delay: 80ms;
+}
+.gallery-grid .gallery-thumb:nth-child(4) {
+  animation-delay: 120ms;
+}
+.gallery-grid .gallery-thumb:nth-child(5) {
+  animation-delay: 160ms;
+}
+.gallery-grid .gallery-thumb:nth-child(6) {
+  animation-delay: 200ms;
+}
+.gallery-grid .gallery-thumb:nth-child(7) {
+  animation-delay: 240ms;
+}
+.gallery-grid .gallery-thumb:nth-child(8) {
+  animation-delay: 280ms;
+}
+.gallery-grid .gallery-thumb:nth-child(9) {
+  animation-delay: 320ms;
+}
+.gallery-grid .gallery-thumb:nth-child(10) {
+  animation-delay: 360ms;
+}
+.gallery-grid .gallery-thumb:nth-child(11) {
+  animation-delay: 400ms;
+}
+.gallery-grid .gallery-thumb:nth-child(12) {
+  animation-delay: 440ms;
 }
 
 .gallery-thumb img {
@@ -664,6 +758,7 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gallery-thumb,
   .gallery-thumb img,
   .gallery-caption,
   .lightbox,
