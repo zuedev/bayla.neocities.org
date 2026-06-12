@@ -18,11 +18,11 @@ const sections = [
     title: "Commissions",
     content: (
       <p>
-        I'm open for avatar and world commissions! If you're interested in
-        working with me, please reach out to me on VRChat or email me at{" "}
-        <a href="mailto:svalbayla@gmail.com">svalbayla@gmail.com</a>.
+        I make avatars, worlds, tools, and shaders for VRChat. Currently on
+        waitlist - sign up and you'll be next when I open back up.
       </p>
     ),
+    cta: { to: "/commissions", label: "View commissions info \u2192" },
   },
   {
     title: "Write On My Avatar",

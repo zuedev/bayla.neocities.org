@@ -126,7 +126,7 @@ export default function Source() {
       })
       .catch(() =>
         setError(
-          "Source manifest not found — run a production build to generate it.",
+          "Source manifest not found - run a production build to generate it.",
         ),
       );
   }, []);

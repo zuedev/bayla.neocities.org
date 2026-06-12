@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 // World names extracted from each photo's VRCX metadata at build time.
 import worldsByUrl from "virtual:gallery-worlds";
 
-// Discover gallery images at build time — no manifest file or runtime fetch needed.
+// Discover gallery images at build time - no manifest file or runtime fetch needed.
 const imagePaths = Object.keys(
   import.meta.glob("../../public/gallery/**/*.{png,jpg,jpeg,gif,webp}"),
 );
@@ -226,7 +226,7 @@ export default function Gallery() {
                 onClick={() => open(indexByUrl.get(item.url))}
                 aria-label={
                   item.world
-                    ? `View ${item.title} — ${item.world}`
+                    ? `View ${item.title} - ${item.world}`
                     : `View ${item.title}`
                 }
                 title={item.world || undefined}

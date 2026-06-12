@@ -474,6 +474,144 @@ a:hover {
   }
 }
 
+/* Commissions */
+.commissions-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4.5rem;
+  line-height: 1.65;
+}
+
+.commissions-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 1.5rem 0.5rem 0.5rem;
+}
+
+.commissions-hero h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw + 0.5rem, 1.75rem);
+  color: var(--vrchat-blue-lightest);
+  text-shadow: 0 0 18px rgba(137, 224, 248, 0.35);
+}
+
+.commissions-status {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.commissions-status--waitlist {
+  color: #fcd34d;
+  border-color: #fcd34d;
+  background: rgba(252, 211, 77, 0.08);
+}
+
+.commissions-status--open {
+  color: #6ee7b7;
+  border-color: #6ee7b7;
+  background: rgba(110, 231, 183, 0.08);
+}
+
+.commissions-status--closed {
+  color: #fca5a5;
+  border-color: #fca5a5;
+  background: rgba(252, 165, 165, 0.08);
+}
+
+.commissions-section {
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--vrchat-blue-light);
+  border: 1px solid var(--vrchat-blue-lighter);
+  border-radius: 8px;
+  transition: border-color 200ms ease;
+}
+
+.commissions-section:hover {
+  border-color: var(--vrchat-blue-lightest);
+}
+
+.commissions-section h2 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  font-size: 1rem;
+  color: var(--vrchat-blue-lightest);
+  border-bottom: 1px solid var(--vrchat-blue-lighter);
+}
+
+.commissions-section p {
+  margin: 0;
+}
+
+.commissions-services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.commissions-service {
+  padding: 0.75rem 1rem;
+  background: var(--vrchat-blue);
+  border: 1px solid var(--vrchat-blue-lighter);
+  border-radius: 6px;
+}
+
+.commissions-service h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: var(--vrchat-blue-lightest);
+}
+
+.commissions-service p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.commissions-wont {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.commissions-wont li {
+  margin: 0;
+}
+
+.commissions-cta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.35rem 0.9rem;
+  font-weight: bold;
+  border: 1px solid var(--vrchat-blue-lightest);
+  border-radius: 999px;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.commissions-cta:hover {
+  background: var(--vrchat-blue-lightest);
+  color: var(--vrchat-blue);
+  text-decoration: none;
+}
+
+.commissions-back {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
 /* Source Browser */
 .source-page {
   display: flex;
