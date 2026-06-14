@@ -3,6 +3,12 @@ Transform: AWS::Serverless-2016-10-31
 Description: Bayla API - AWS Lambda functions
 
 Globals:
+  HttpApi:
+    CorsConfiguration:
+      AllowOrigins:
+        - "*"
+      AllowMethods:
+        - GET
   Function:
     Runtime: nodejs22.x
     Architectures:
