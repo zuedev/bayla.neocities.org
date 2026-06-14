@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import ignore from "ignore";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
+const API_ROOT = fileURLToPath(new URL("../api", import.meta.url));
 
 const TEXT_EXTENSIONS = new Set([
   ".js",
@@ -14,9 +15,12 @@ const TEXT_EXTENSIONS = new Set([
   ".json",
   ".html",
   ".md",
+  ".toml",
+  ".yaml",
+  ".yml",
 ]);
 
-async function loadIgnore() {
+async function loadIgnore(dir) {
   const ig = ignore();
   // Always ignore .git and /.ignored/ regardless of .gitignore
   ig.add(".git");
@@ -24,7 +28,7 @@ async function loadIgnore() {
   ig.add("dist");
   ig.add("node_modules");
   try {
-    const gitignore = await readFile(join(ROOT, ".gitignore"), "utf8");
+    const gitignore = await readFile(join(dir, ".gitignore"), "utf8");
     ig.add(gitignore);
   } catch {
     // no .gitignore — fine
@@ -32,7 +36,7 @@ async function loadIgnore() {
   return ig;
 }
 
-async function collectFiles(dir, ig) {
+async function collectFiles(dir, ignoreRoot, ig) {
   const results = [];
   let entries;
   try {
@@ -42,13 +46,14 @@ async function collectFiles(dir, ig) {
   }
   for (const entry of entries) {
     const abs = join(dir, entry.name);
-    const rel = relative(ROOT, abs).replace(/\\/g, "/");
-    if (ig.ignores(entry.isDirectory() ? rel + "/" : rel)) continue;
+    const relForIgnore = relative(ignoreRoot, abs).replace(/\\/g, "/");
+    if (ig.ignores(entry.isDirectory() ? relForIgnore + "/" : relForIgnore))
+      continue;
     if (entry.isDirectory()) {
-      results.push(...(await collectFiles(abs, ig)));
+      results.push(...(await collectFiles(abs, ignoreRoot, ig)));
     } else if (entry.isFile()) {
       if (TEXT_EXTENSIONS.has(extname(entry.name).toLowerCase())) {
-        results.push(rel);
+        results.push(relative(ROOT, abs).replace(/\\/g, "/"));
       }
     }
   }
@@ -56,9 +61,14 @@ async function collectFiles(dir, ig) {
 }
 
 async function buildManifest() {
-  const ig = await loadIgnore();
-  const paths = await collectFiles(ROOT, ig);
-  paths.sort();
+  const [webIg, apiIg] = await Promise.all([
+    loadIgnore(ROOT),
+    loadIgnore(API_ROOT),
+  ]);
+  const paths = [
+    ...(await collectFiles(ROOT, ROOT, webIg)),
+    ...(await collectFiles(API_ROOT, API_ROOT, apiIg)),
+  ].sort();
   const entries = [];
   for (const p of paths) {
     const content = await readFile(join(ROOT, p), "utf8");
