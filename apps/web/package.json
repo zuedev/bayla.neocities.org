@@ -1,0 +1,23 @@
+{
+  "name": "bayla.neocities.org",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && node --env-file=.env deploy.js"
+  },
+  "dependencies": {
+    "async-neocities": "^4.1.2",
+    "highlight.js": "^11.11.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "sharp": "^0.35.1",
+    "vite": "^5.4.0"
+  }
+}
