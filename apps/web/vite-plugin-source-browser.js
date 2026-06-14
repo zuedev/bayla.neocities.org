@@ -21,6 +21,8 @@ async function loadIgnore() {
   // Always ignore .git and /.ignored/ regardless of .gitignore
   ig.add(".git");
   ig.add(".ignored");
+  ig.add("dist");
+  ig.add("node_modules");
   try {
     const gitignore = await readFile(join(ROOT, ".gitignore"), "utf8");
     ig.add(gitignore);
