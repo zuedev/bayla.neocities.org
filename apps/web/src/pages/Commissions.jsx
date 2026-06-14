@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import "./Commissions.css";
 
 // ─── Change this one value to update the status badge everywhere. ────────────
 const STATUS = "waitlist"; // "open" | "waitlist" | "closed"

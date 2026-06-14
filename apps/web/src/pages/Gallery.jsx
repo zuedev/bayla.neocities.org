@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import "./Gallery.css";
 // World names extracted from each photo's VRCX metadata at build time.
 import worldsByUrl from "virtual:gallery-worlds";
 // Thumbnail URLs generated at build time (400px WebP) for the grid.

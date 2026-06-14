@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import "./Nav.css";
 
 const links = [
   { to: "/gallery", label: "Gallery" },
