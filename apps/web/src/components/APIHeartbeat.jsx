@@ -53,9 +53,10 @@ export default function APIHeartbeat() {
           opacity: 0.85,
           pointerEvents: "none",
           zIndex: 9999,
-          animation: status === "checking"
-            ? "hb-ping 0.9s ease-in-out infinite"
-            : "hb-pop 0.25s ease-out",
+          animation:
+            status === "checking"
+              ? "hb-ping 0.9s ease-in-out infinite"
+              : "hb-pop 0.25s ease-out",
         }}
       />
     </>
