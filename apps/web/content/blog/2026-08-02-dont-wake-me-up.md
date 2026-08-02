@@ -3,6 +3,7 @@ title: Don't Wake Me Up
 date: 2026-08-02
 tags: [vrchat, friendship, personal, loss, furry]
 summary: A story of the best friendship I've ever had, and how it ended.
+fontFamily: "Lora, Georgia, serif"
 ---
 
 Before we begin, I want to make it clear that this is not a story about romance. It is the story of the best friendship I have ever had, and how it ended.

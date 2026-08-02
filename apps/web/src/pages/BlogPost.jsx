@@ -47,7 +47,7 @@ export default function BlogPost() {
         <Link to="/blog">&larr; All posts</Link>
       </p>
 
-      <article className="blog-post">
+      <article className="blog-post" style={{ fontFamily: post.fontFamily || "inherit" }}>
         <header className="blog-post-header">
           <h1>{post.title}</h1>
           <p className="blog-meta">

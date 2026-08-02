@@ -93,6 +93,7 @@ async function readPost(fileName) {
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     summary: data.summary ?? data.description ?? firstParagraph(html),
     cover: data.cover ?? null,
+    fontFamily: data.fontFamily ?? null,
     draft: data.draft === true,
     readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
     html,
