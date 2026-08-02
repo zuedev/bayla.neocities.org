@@ -40,6 +40,17 @@ const sections = [
     ),
   },
   {
+    title: "Blog",
+    content: (
+      <p>
+        I write up devlogs, VRChat notes, and whatever else I'm poking at over
+        on the <Link to="/blog">blog</Link>. There's an{" "}
+        <a href="/blog.rss">RSS feed</a> if you'd like to follow along.
+      </p>
+    ),
+    cta: { to: "/blog", label: "Read the blog \u2192" },
+  },
+  {
     title: "Gallery",
     content: (
       <p>

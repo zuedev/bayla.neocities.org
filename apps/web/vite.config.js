@@ -6,6 +6,7 @@ import { galleryWorlds } from "./vite-plugin-gallery-worlds.js";
 import { sourceBrowser } from "./vite-plugin-source-browser.js";
 import { galleryThumbs } from "./vite-plugin-gallery-thumbs.js";
 import { galleryRss } from "./vite-plugin-gallery-rss.js";
+import { blog } from "./vite-plugin-blog.js";
 
 // Static hosts like Neocities resolve "/dir/" to "/dir/index.html", but Vite's
 // dev server hands those requests to the SPA fallback instead. This dev-only
@@ -99,6 +100,7 @@ export default defineConfig({
     galleryWorlds(),
     galleryThumbs(),
     galleryRss({ siteUrl: "https://bayla.neocities.org" }),
+    blog({ siteUrl: "https://bayla.neocities.org" }),
     sourceBrowser(),
     publicDirectoryIndex(),
     customNotFound(),
