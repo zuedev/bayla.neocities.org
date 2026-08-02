@@ -53,9 +53,9 @@ But the raves were my favorite. I came up in the UK rave scene, spending my teen
 
 ## Our Dynamic
 
-Our relationship also included a furry-centric owner/pet dynamic, which is common within the community. Built on mutual respect, trust, and care, this dynamic allowed us to express ourselves authentically. It was an intimate, deeply personal connection that brought us closer and strengthened our bond. 
+Our relationship also included a furry-centric owner/pet dynamic, which is common within the community. Built on what I believed was mutual respect, trust, and care, this dynamic allowed us to express ourselves authentically. It was an intimate, deeply personal connection that brought us closer and strengthened our bond. 
 
-I loved him more than any friend I had ever known, feeling a deep loyalty and devotion toward him. At the same time, our relationship was strictly non-romantic. We were both married to other people and always respected those boundaries. Our connection was rooted in friendship, trust, and mutual support.
+I loved him more than any friend I had ever known, feeling a deep loyalty and devotion toward him. At the same time, our relationship was strictly non-romantic. We were both married to other people and always respected those boundaries. Our connection was rooted in friendship, trust, and mutual support. At least, that is how it looked from where I stood.
 
 ## Drifting Apart
 
@@ -63,9 +63,19 @@ As the months rolled on, the weight of real life began to accumulate. Military t
 
 If I could change one thing, it would be the ending. I wish with everything I have that we could have preserved that magic, or at least stepped back without losing the friendship entirely. It hurts because it meant so much. Yet I refuse to let a painful conclusion erase two years of genuine warmth and connection.
 
+## Was Any of It Me?
+
+There is a part of this story I have been circling without touching. Toward the end, it began to feel as though the dynamic mattered more to him than the friendship underneath it, and the way he carried himself as things came apart only deepened that feeling.
+
+Even now, his profiles proudly declare his new owner "the best owner ever." I catch myself reading meaning into those words, as if they were placed where I would be sure to see them. I said at the start of this post that I cannot speak to what he thinks or feels, and I hold myself to that. But I would be lying if I said those words did not sting.
+
+So the questions come at night, in the quiet where he used to be. Did he always feel this way? Did he only ever spend time with me to chase that buzz of being a pet? Did he ever actually like me, like he said he did?
+
+I do not have answers, and I probably never will. All I know is what I lived. The laughter was real when I heard it. The comfort was real when I felt it. Whatever those nights were for him, they were everything to me, and if it was ever pretend on his side, it was never pretend on mine. I am learning to let that be enough.
+
 ## Goodbye, My Friend
 
-I will always remember the dragon with fondness and gratitude. Our friendship was rare and beautiful, and I will cherish the memories we created. Wherever life leads, I hope we both find happiness and fulfillment. Should our paths ever cross again, I will welcome him with open arms and a grateful heart.
+I will always remember the dragon with fondness and gratitude. Our friendship was rare and beautiful, and I will cherish the memories we created. Wherever life leads, I hope we both find happiness and fulfillment. Should our paths ever cross again, a part of me would still welcome him with open arms. I do not know anymore whether that part of me is wise, but I know it is honest.
 
 To the friend who shared those late nights with me: thank you for the sanctuary, the memories, and the time we had. I sincerely wish you, your wife, and your children a long, peaceful, and safe life.
 
