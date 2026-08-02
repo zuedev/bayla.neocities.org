@@ -83,5 +83,47 @@ Somewhere in a quiet instance, I like to think we are still sleeping side by sid
 
 The chapter is closed, but the memories stay saved. Goodbye, my friend.
 
+<style>
+    .image-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .image-grid img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 8px;
+        transition: transform 0.3s ease;
+    }
+
+    .image-grid img:hover {
+        transform: scale(1.05);
+    }
+</style>
+<div class="image-grid">
+    <a href="https://bayla.neocities.org/gallery/memories/real.jpg" target="_blank">
+        <img src="https://bayla.neocities.org/gallery-thumbs/memories/real.webp" />
+    </a>
+    <a href="https://bayla.neocities.org/gallery/memories/blu.jpg" target="_blank">
+        <img src="https://bayla.neocities.org/gallery-thumbs/memories/blu.webp" />
+    </a>
+    <a href="https://bayla.neocities.org/gallery/memories/serenity.jpg" target="_blank">
+        <img src="https://bayla.neocities.org/gallery-thumbs/memories/serenity.webp" />
+    </a>
+    <a href="https://bayla.neocities.org/gallery/memories/wasted.jpg" target="_blank">
+        <img src="https://bayla.neocities.org/gallery-thumbs/memories/wasted.webp" />
+    </a>
+    <a href="https://bayla.neocities.org/gallery/memories/garden.jpg" target="_blank">
+        <img src="https://bayla.neocities.org/gallery-thumbs/memories/garden.webp" />
+    </a>
+    <a href="https://bayla.neocities.org/gallery/memories/i-dont-remember-this-one.jpg" target="_blank">
+        <img src="https://bayla.neocities.org/gallery-thumbs/memories/i-dont-remember-this-one.webp" />
+    </a>
+</div>
+
 ---
+
 *Note: This post may be edited periodically as I process these feelings, ensuring the story remains honest to my experience and respectful to everyone involved.*
