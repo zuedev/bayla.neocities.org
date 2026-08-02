@@ -17,13 +17,13 @@ They say digital connections are fleeting, but anyone who has spent hours sittin
 
 In that space, I found a friend who became my anchor, confidant, and partner in countless adventures. We laughed until our sides hurt, shared our deepest fears, and celebrated each other's victories.
 
-As time passed, the tides of life shifted, and the bond we forged began to fray. Conversations that once flowed effortlessly grew strained, and the laughter that once echoed through our virtual haven fell silent.
+Then life grew heavier, the way it always does. Conversations that once flowed effortlessly grew strained, and the laughter that once filled those spaces fell silent.
 
 It was a painful realization that even the strongest connections can falter.
 
 ## Humble Beginnings
 
-There I was, a lonely and damaged soul, sitting atop the moon in a Furry Hideout instance, when a voice interrupted my thoughts. It was a curious stranger asking if I was okay and if I wanted to talk. That simple act of kindness sparked a journey, though it was not the subject of this post who reached out that day, but rather a friend of theirs. 
+There I was, a lonely and damaged soul, sitting atop the moon in a Furry Hideout instance, when a voice interrupted my thoughts. It was a curious stranger asking if I was okay and if I wanted to talk. That simple act of kindness sparked a journey, though the voice that day belonged not to the dragon, but to a friend of his. 
 
 I was hesitant at first, but the warmth in their voice drew me in long enough to meet the person who would become my closest companion.
 
@@ -59,7 +59,7 @@ I loved him more than any friend I had ever known, feeling a deep loyalty and de
 
 ## Drifting Apart
 
-As the months rolled on, the weight of real life began to accumulate. Military testing, college finals, family obligations, and shifting emotional states began to fracture our dynamic. Dissociation set in, and our communication grew inconsistent. He slept beside me less and less, favoring other company, and my messages went unanswered more and more often. The gap between us widened until the silence became permanent.
+As the months rolled on, the weight of real life began to accumulate. Military testing, college finals, family obligations, and shifting emotional states began to fracture our dynamic. His dissociation deepened, and our communication grew inconsistent. He slept beside me less and less, favoring other company, and my messages went unanswered more and more often. The gap between us widened until the silence became permanent.
 
 If I could change one thing, it would be the ending. I wish with everything I have that we could have preserved that magic, or at least stepped back without losing the friendship entirely. It hurts because it meant so much. Yet I refuse to let a painful conclusion erase two years of genuine warmth and connection.
 
