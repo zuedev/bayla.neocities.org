@@ -81,7 +81,9 @@ To the friend who shared those late nights with me: thank you for the sanctuary,
 
 Somewhere in a quiet instance, I like to think we are still sleeping side by side. Don't wake me up.
 
-The chapter is closed, but the memories stay saved. Goodbye, my friend.
+The chapter is closed, but the memories stay saved.
+
+Goodbye, my friend.
 
 <style>
     .image-grid {
