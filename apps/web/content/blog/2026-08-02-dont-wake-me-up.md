@@ -37,7 +37,19 @@ Our bond grew stronger with each passing day. Every rough moment in life was mad
 
 The hardest part of his life was being away from his wife and child. I saw that pain in his actions and heard it in his voice. I did what I could to help, listening as he vented about the toil of military life and the ache of longing for his family. I offered encouragement, trying to be a source of solace. It was a privilege to be trusted with those moments.
 
-Through physical injuries, medical complications, and mental health struggles, I stayed by his side in whatever ways I could. We offered each other unconditional comfort without judgment. We drank together, played games, and shared our lives with rare intimacy. Whenever we were together, we operated on a shared wavelength that was hard to find in the real world. We were each other's safe space.
+Through physical injuries, medical complications, and mental health struggles, I stayed by his side in whatever ways I could. We offered each other unconditional comfort without judgment, and we shared our lives with rare intimacy. Whenever we were together, we operated on a shared wavelength that was hard to find in the real world. We were each other's safe space.
+
+## The Nights We Kept
+
+The biggest ritual was the simplest one: we slept together every night we could. We both fought our own battles with sleep, and they were easier to fight side by side. What began as a chance encounter in a Sleep & Cuddle instance became a standing appointment, drifting off in some quiet world with the dragon curled up beside me. It was the best sleep I had known in years.
+
+Weekends were for chaos. Most Fridays and Saturdays, and more weekdays than I will admit, we got drunk together and took it wherever we went, from Drinking Night to House Party instances, loud and unfiltered and impossible to embarrass. It was liberating. Whatever stress the week had stacked up, we laughed and shouted it out of our systems by morning.
+
+Quieter evenings had their own game. We would tuck ourselves into a corner of a Furry Hideout or Adopt a Furry instance and turn the world itself into our entertainment, watching the strangers around us and commentating over the scene like it had been staged just for us, trading observations between catching up on our days.
+
+Some nights we just put something on. Popcorn Palace instances became our living room, watching shows and movies while we cuddled, and more than once I woke up to find we had both napped through the ending.
+
+But the raves were my favorite. I came up in the UK rave scene, spending my teenage years and young adulthood chasing events across the country, and that love never left me. I grew up alongside the new wave of drum and bass artists self-publishing on platforms like SoundCloud, and I have even ghost-hosted rave events in VR, so that culture runs deep in my blood. I never expected to find the feeling of those nights again in a virtual crowd, but dancing beside him to the music we both loved, hardstyle, breakcore, anything that hit hard, felt like coming home. It did not just remind me of who I used to be. It made me feel closer to him than almost anything else we did.
 
 ## Our Dynamic
 
