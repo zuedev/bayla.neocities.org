@@ -1,7 +1,7 @@
 ---
 title: Don't Wake Me Up
 date: 2026-08-02
-tags: []
+tags: [vrchat, friendship, personal, loss, furry]
 summary: A story of the best friendship I've ever had, and how it ended.
 ---
 
@@ -9,7 +9,7 @@ Before we begin, I want to make it clear that this is not a story about romance.
 
 This is as true a story as I can tell, written entirely from my perspective. I cannot speak to what the other person was thinking or feeling, so I will only share what I know to be true for me.
 
-No names or identifying details will be shared beyond what is necessary to tell my truth. I will refer to my friend as the "dragon," named for their love of the mythical creature.
+No names or identifying details will be shared beyond what is necessary to tell my truth. I will refer to my friend as the "dragon," named for his love of the mythical creature.
 
 ## Introduction
 
@@ -19,7 +19,7 @@ In that space, I found a friend who became my anchor, confidant, and partner in 
 
 As time passed, the tides of life shifted, and the bond we forged began to fray. Conversations that once flowed effortlessly grew strained, and the laughter that once echoed through our virtual haven fell silent.
 
-It was a painful realization that even the strongest connections can falter. Looking back now, I feel no bitterness. I feel immense gratitude for the time we had, paired with the quiet, persistent wish that it did not have to end.
+It was a painful realization that even the strongest connections can falter.
 
 ## Humble Beginnings
 
@@ -47,7 +47,7 @@ I loved him more than any friend I had ever known, feeling a deep loyalty and de
 
 ## Drifting Apart
 
-As the months rolled on, the weight of real life began to accumulate. Military testing, college finals, family obligations, and shifting emotional states began to fracture our dynamic. Dissociation set in, communication became conflicting, and the gap between us widened until the silence became permanent.
+As the months rolled on, the weight of real life began to accumulate. Military testing, college finals, family obligations, and shifting emotional states began to fracture our dynamic. Dissociation set in, and our communication grew inconsistent. He slept beside me less and less, favoring other company, and my messages went unanswered more and more often. The gap between us widened until the silence became permanent.
 
 If I could change one thing, it would be the ending. I wish with everything I have that we could have preserved that magic, or at least stepped back without losing the friendship entirely. It hurts because it meant so much. Yet I refuse to let a painful conclusion erase two years of genuine warmth and connection.
 
@@ -56,6 +56,8 @@ If I could change one thing, it would be the ending. I wish with everything I ha
 I will always remember the dragon with fondness and gratitude. Our friendship was rare and beautiful, and I will cherish the memories we created. Wherever life leads, I hope we both find happiness and fulfillment. Should our paths ever cross again, I will welcome him with open arms and a grateful heart.
 
 To the friend who shared those late nights with me: thank you for the sanctuary, the memories, and the time we had. I sincerely wish you, your wife, and your children a long, peaceful, and safe life.
+
+Somewhere in a quiet instance, I like to think we are still sleeping side by side. Don't wake me up.
 
 The chapter is closed, but the memories stay saved. Goodbye, my friend.
 
